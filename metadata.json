@@ -1,0 +1,6 @@
+{
+  "name": "ANYSHOP",
+  "description": "ANYSHOP — современный интернет-магазин с умным поиском, фильтрацией, многоракурсными карточками товаров, отзывами, корзиной и личным кабинетом.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
