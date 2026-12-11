@@ -3,6 +3,7 @@ import { CATEGORIES } from '../data/catalog';
 import { CATEGORY_LABELS_I18N, UI_TEXT } from '../i18n/translations';
 import { CategoryId, LanguageCode } from '../types/shop';
 import { AppView } from './Header';
+import { VeyoraLogo } from './VeyoraLogo';
 
 interface FooterProps {
   language: LanguageCode;
@@ -23,10 +24,11 @@ export const Footer: React.FC<FooterProps> = ({
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="font-display text-lg font-bold tracking-tight text-zinc-950">
-              ANYSHOP
-            </div>
-            <p className="mt-3 text-xs leading-relaxed text-zinc-600">
+            <VeyoraLogo size="sm" />
+            <p className="mt-2.5 text-sm font-semibold text-zinc-900">
+              {t.brandSlogan}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-zinc-600">
               {t.demoNote}
             </p>
           </div>
@@ -135,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-zinc-200 pt-6 text-xs text-zinc-500">
-          <span>© 2026 ANYSHOP · RU / EN / UZ</span>
+          <span>© 2026 VEYORA · RU / EN / UZ</span>
           <span>
             {t.demoNote}
           </span>

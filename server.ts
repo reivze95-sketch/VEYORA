@@ -293,8 +293,8 @@ function authenticateRequest(req: AuthedRequest, res: Response, next: NextFuncti
   if (payload.sub === 'env-admin' && payload.role === 'admin') {
     req.authUser = {
       id: 'env-admin',
-      name: 'Администратор ANYSHOP',
-      email: 'admin@anyshop.local',
+      name: 'Администратор VEYORA',
+      email: 'admin@veyora.local',
       role: 'admin',
       createdAt: new Date().toISOString(),
     };
@@ -329,8 +329,8 @@ function optionalAuth(req: AuthedRequest, _res: Response, next: NextFunction) {
       if (payload.sub === 'env-admin' || payload.sub === 'claimed-admin') {
         req.authUser = {
           id: payload.sub,
-          name: 'Администратор ANYSHOP',
-          email: db.adminHash?.email || 'admin@anyshop.local',
+          name: 'Администратор VEYORA',
+          email: db.adminHash?.email || 'admin@veyora.local',
           role: 'admin',
           createdAt: new Date().toISOString(),
         };
@@ -353,7 +353,7 @@ async function startServer() {
     const { products, mode } = await fetchCatalogProducts();
     res.json({
       status: 'ok',
-      service: 'anyshop-catalog-api',
+      service: 'veyora-catalog-api',
       database: 'file-persisted-json',
       catalogMode: mode,
       externalCatalogConfigured: Boolean(process.env.CATALOG_API_URL),
@@ -441,8 +441,8 @@ async function startServer() {
         token,
         user: {
           id: 'env-admin',
-          name: 'Администратор ANYSHOP',
-          email: 'admin@anyshop.local',
+          name: 'Администратор VEYORA',
+          email: 'admin@veyora.local',
           role: 'admin',
           createdAt: new Date().toISOString(),
         },
@@ -735,7 +735,7 @@ async function startServer() {
       res.status(400).json({ error: 'Корзина пуста' });
       return;
     }
-    const orderNumber = `ANY-${Math.floor(100000 + Math.random() * 900000)}`;
+    const orderNumber = `VEY-${Math.floor(100000 + Math.random() * 900000)}`;
     const newOrder: Order = {
       id: `ord-${Date.now()}`,
       orderNumber,
@@ -1008,7 +1008,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`ANYSHOP server running on http://0.0.0.0:${PORT}`);
+    console.log(`VEYORA server running on http://0.0.0.0:${PORT}`);
   });
 }
 

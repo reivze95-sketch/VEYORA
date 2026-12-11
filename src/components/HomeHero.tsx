@@ -35,7 +35,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
           {/* Left Editorial Column */}
           <div className="flex flex-col justify-between rounded-2xl border border-zinc-200 bg-zinc-50 p-6 sm:p-10 lg:col-span-5">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              <div className="text-xs font-semibold uppercase tracking-wider text-violet-700">
                 {t.heroTag}
               </div>
               <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl lg:text-[2.6rem] lg:leading-[1.12]">
@@ -49,7 +49,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
                 <button
                   type="button"
                   onClick={onBrowseCatalog}
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 cursor-pointer"
+                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-violet-700 px-5 text-sm font-semibold text-white transition-colors hover:bg-violet-800 cursor-pointer"
                 >
                   <span>{t.heroBrowse}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -57,7 +57,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectCategory('computers')}
-                  className="inline-flex h-11 items-center rounded-lg border border-zinc-300 bg-white px-4 text-sm font-semibold text-zinc-900 transition-colors hover:border-zinc-950 cursor-pointer"
+                  className="inline-flex h-11 items-center rounded-lg border border-zinc-300 bg-white px-4 text-sm font-semibold text-zinc-900 transition-colors hover:border-violet-700 hover:text-violet-700 cursor-pointer"
                 >
                   {t.heroElectronics}
                 </button>
@@ -74,7 +74,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
                     key={term}
                     type="button"
                     onClick={() => onQuickSearch(term)}
-                    className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-zinc-950 hover:text-zinc-950 cursor-pointer"
+                    className="rounded-md border border-zinc-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 transition-colors hover:border-violet-700 hover:text-violet-700 cursor-pointer"
                   >
                     {term}
                   </button>
@@ -88,7 +88,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             {!imgError ? (
               <img
                 src={HERO_IMAGE}
-                alt="ANYSHOP Showcase"
+                alt="VEYORA Marketplace Showcase"
                 referrerPolicy="no-referrer"
                 onError={() => setImgError(true)}
                 className="h-full w-full object-cover"
@@ -96,12 +96,12 @@ export const HomeHero: React.FC<HomeHeroProps> = ({
             ) : (
               <div className="flex h-full min-h-[280px] flex-col items-center justify-center p-8 text-zinc-500">
                 <Package className="mb-3 h-10 w-10 stroke-[1.5]" />
-                <span className="text-sm font-medium">ANYSHOP Showcase</span>
+                <span className="text-sm font-medium">VEYORA Showcase</span>
               </div>
             )}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent p-6 text-white">
-              <div className="text-xs font-medium text-zinc-200">
-                {t.demoNote}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-6 text-white">
+              <div className="text-xs font-medium text-violet-200">
+                VEYORA · {t.brandSlogan}
               </div>
               <div className="mt-1 text-lg font-semibold">
                 {language === 'en'

@@ -57,8 +57,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     0
   );
 
-  const discount =
-    promoCode.toUpperCase() === 'ANY10' ? Math.round(subtotal * 0.1) : 0;
+  const cleanedPromo = promoCode.trim().toUpperCase();
+  const isPromoValid = cleanedPromo === 'VEYORA10' || cleanedPromo === 'ANY10';
+  const discount = isPromoValid ? Math.round(subtotal * 0.1) : 0;
   const totalAfterDiscount = Math.max(0, subtotal - discount);
   const remainingForFreeDelivery = Math.max(
     0,
@@ -77,11 +78,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       setPromoMsg('');
       return;
     }
-    if (cleaned === 'ANY10') {
-      onApplyPromo('ANY10');
-      setPromoMsg('Промокод ANY10 применён (демо-скидка 10%).');
+    if (cleaned === 'VEYORA10' || cleaned === 'ANY10') {
+      onApplyPromo(cleaned);
+      setPromoMsg(`Промокод ${cleaned} применён (демо-скидка 10%).`);
     } else {
-      setPromoMsg('Доступный демо-промокод: ANY10');
+      setPromoMsg('Доступный демо-промокод: VEYORA10');
     }
   };
 
@@ -137,7 +138,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200">
               <div
-                className="h-full bg-zinc-950 transition-all duration-300"
+                className="h-full bg-violet-700 transition-all duration-300"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -166,7 +167,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-6 rounded-lg bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+                className="mt-6 rounded-lg bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
               >
                 {t.heroBrowse}
               </button>
@@ -270,13 +271,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   type="text"
                   value={promoInput}
                   onChange={(e) => setPromoInput(e.target.value)}
-                  placeholder="Промокод (ANY10)"
-                  className="h-9 w-full rounded-lg border border-zinc-300 bg-white pl-8 pr-3 text-xs text-zinc-950 focus:border-zinc-950 focus:outline-none"
+                  placeholder="Промокод (VEYORA10)"
+                  className="h-9 w-full rounded-lg border border-zinc-300 bg-white pl-8 pr-3 text-xs text-zinc-950 focus:border-violet-700 focus:outline-none"
                 />
               </div>
               <button
                 type="submit"
-                className="h-9 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-semibold text-zinc-900 hover:bg-zinc-100 cursor-pointer"
+                className="h-9 rounded-lg border border-zinc-300 bg-white px-3 text-xs font-semibold text-zinc-900 hover:border-violet-700 hover:text-violet-700 cursor-pointer"
               >
                 OK
               </button>
@@ -291,8 +292,8 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-emerald-700">
-                  <span>ANY10</span>
+                <div className="flex justify-between text-violet-700 font-medium">
+                  <span>{cleanedPromo}</span>
                   <span className="font-mono tabular-nums">
                     −{formatMoney(discount, currency)}
                   </span>
@@ -309,7 +310,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <button
               type="button"
               onClick={onCheckout}
-              className="h-12 w-full rounded-lg bg-zinc-950 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 cursor-pointer"
+              className="h-12 w-full rounded-lg bg-violet-700 text-sm font-semibold text-white transition-colors hover:bg-violet-800 cursor-pointer"
             >
               {language === 'en'
                 ? 'Proceed to Checkout'

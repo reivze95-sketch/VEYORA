@@ -136,7 +136,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             onClick={() => onFiltersChange({ ...filters, category: 'all' })}
             className={`rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors cursor-pointer ${
               filters.category === 'all'
-                ? 'bg-zinc-950 font-medium text-white'
+                ? 'bg-violet-700 font-medium text-white'
                 : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
             }`}
           >
@@ -149,7 +149,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               onClick={() => onFiltersChange({ ...filters, category: cat.id })}
               className={`rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors cursor-pointer ${
                 filters.category === cat.id
-                  ? 'bg-zinc-950 font-medium text-white'
+                  ? 'bg-violet-700 font-medium text-white'
                   : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
               }`}
             >
@@ -330,7 +330,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           onClick={() => onFiltersChange({ ...filters, category: 'all' })}
           className={`rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer sm:text-sm ${
             filters.category === 'all'
-              ? 'bg-zinc-950 text-white'
+              ? 'bg-violet-700 text-white'
               : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950'
           }`}
         >
@@ -345,7 +345,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             }
             className={`rounded-lg px-3.5 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer sm:text-sm ${
               filters.category === cat.id
-                ? 'bg-zinc-950 text-white'
+                ? 'bg-violet-700 text-white'
                 : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 hover:text-zinc-950'
             }`}
           >

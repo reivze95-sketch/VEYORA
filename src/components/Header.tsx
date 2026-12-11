@@ -23,6 +23,7 @@ import {
   Product,
 } from '../types/shop';
 import { ProductVisual } from './ProductVisual';
+import { VeyoraLogo } from './VeyoraLogo';
 
 export type AppView =
   | 'home'
@@ -136,9 +137,9 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="font-display text-xl font-bold tracking-tight text-zinc-950 whitespace-nowrap shrink-0 cursor-pointer"
+            className="whitespace-nowrap shrink-0 cursor-pointer"
           >
-            ANYSHOP
+            <VeyoraLogo size="md" />
           </button>
         </div>
 
@@ -152,7 +153,7 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-zinc-950 cursor-pointer ${
               currentView === 'catalog'
-                ? 'text-zinc-950 underline underline-offset-8 decoration-2'
+                ? 'text-zinc-950 underline underline-offset-8 decoration-2 decoration-violet-700'
                 : ''
             }`}
           >
@@ -163,7 +164,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigate('favorites')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-zinc-950 cursor-pointer ${
               currentView === 'favorites'
-                ? 'text-zinc-950 underline underline-offset-8 decoration-2'
+                ? 'text-zinc-950 underline underline-offset-8 decoration-2 decoration-violet-700'
                 : ''
             }`}
           >
@@ -175,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigate('history')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-zinc-950 cursor-pointer ${
               currentView === 'history'
-                ? 'text-zinc-950 underline underline-offset-8 decoration-2'
+                ? 'text-zinc-950 underline underline-offset-8 decoration-2 decoration-violet-700'
                 : ''
             }`}
           >
@@ -187,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigate('account')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-zinc-950 cursor-pointer ${
               currentView === 'account'
-                ? 'text-zinc-950 underline underline-offset-8 decoration-2'
+                ? 'text-zinc-950 underline underline-offset-8 decoration-2 decoration-violet-700'
                 : ''
             }`}
           >
@@ -198,7 +199,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigate('seller')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-zinc-950 cursor-pointer ${
               currentView === 'seller'
-                ? 'text-zinc-950 underline underline-offset-8 decoration-2'
+                ? 'text-zinc-950 underline underline-offset-8 decoration-2 decoration-violet-700'
                 : ''
             }`}
           >
@@ -209,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => onNavigate('admin')}
             className={`whitespace-nowrap shrink-0 py-1 transition-colors hover:text-zinc-950 cursor-pointer ${
               currentView === 'admin'
-                ? 'text-zinc-950 underline underline-offset-8 decoration-2'
+                ? 'text-zinc-950 underline underline-offset-8 decoration-2 decoration-violet-700'
                 : ''
             }`}
           >
@@ -222,11 +223,11 @@ export const Header: React.FC<HeaderProps> = ({
           <button
             type="button"
             onClick={onOpenCart}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-zinc-800 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950 px-4 text-sm font-medium text-white transition-colors hover:bg-violet-700 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ShoppingBag className="h-4 w-4" />
             <span>{t.cartButton}</span>
-            <span className="tabular-nums text-zinc-300">({cartCount})</span>
+            <span className="tabular-nums text-violet-300">({cartCount})</span>
           </button>
         </div>
       </div>
@@ -252,7 +253,7 @@ export const Header: React.FC<HeaderProps> = ({
               }}
               placeholder={t.searchPlaceholder}
               aria-label={t.searchButton}
-              className="h-11 w-full rounded-lg border border-zinc-300 bg-white pl-11 pr-28 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors focus:border-zinc-950 focus:outline-none sm:text-base"
+              className="h-11 w-full rounded-lg border border-zinc-300 bg-white pl-11 pr-28 text-sm text-zinc-950 placeholder:text-zinc-400 transition-colors focus:border-violet-700 focus:outline-none sm:text-base"
             />
             {inputValue && (
               <button
@@ -269,7 +270,7 @@ export const Header: React.FC<HeaderProps> = ({
             )}
             <button
               type="submit"
-              className="absolute right-1.5 inline-flex h-8 items-center justify-center rounded-md bg-zinc-950 px-4 text-xs font-semibold text-white transition-colors hover:bg-zinc-800 whitespace-nowrap shrink-0 cursor-pointer sm:text-sm"
+              className="absolute right-1.5 inline-flex h-8 items-center justify-center rounded-md bg-violet-700 px-4 text-xs font-semibold text-white transition-colors hover:bg-violet-800 whitespace-nowrap shrink-0 cursor-pointer sm:text-sm"
             >
               {t.searchButton}
             </button>
@@ -441,9 +442,7 @@ export const Header: React.FC<HeaderProps> = ({
           />
           <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col bg-white shadow-2xl">
             <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
-              <span className="font-display text-lg font-bold text-zinc-950">
-                ANYSHOP
-              </span>
+              <VeyoraLogo size="sm" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}

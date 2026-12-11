@@ -59,9 +59,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   if (user.role !== 'admin') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <ShieldCheck className="mx-auto h-12 w-12 text-zinc-300" />
-        <h1 className="mt-4 text-2xl font-bold text-zinc-950">
-          Административная панель
+        <ShieldCheck className="mx-auto h-12 w-12 text-violet-700/60" />
+        <div className="mt-3 text-xs font-semibold uppercase tracking-wider text-violet-700">
+          VEYORA Admin
+        </div>
+        <h1 className="mt-1 text-2xl font-bold text-zinc-950">
+          Административная панель VEYORA
         </h1>
         <p className="mt-2 text-sm text-zinc-600">
           Доступ разрешён только авторизованным администраторам.
@@ -69,7 +72,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
         <button
           type="button"
           onClick={onRequestAdminAuth}
-          className="mt-6 h-11 rounded-lg bg-zinc-950 px-6 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+          className="mt-6 h-11 rounded-lg bg-violet-700 px-6 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
         >
           Войти в панель администратора
         </button>
@@ -108,8 +111,11 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
-            Административная панель ANYSHOP
+          <div className="text-xs font-semibold uppercase tracking-wider text-violet-700">
+            VEYORA Admin
+          </div>
+          <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+            Административная панель VEYORA
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
             Модерация каталога, управление заказами, пользователями и состоянием базы данных.
@@ -196,7 +202,7 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             onClick={() => setTab(item.id)}
             className={`rounded-lg px-4 py-2 text-xs font-semibold transition-colors cursor-pointer sm:text-sm ${
               tab === item.id
-                ? 'bg-zinc-950 text-white'
+                ? 'bg-violet-700 text-white'
                 : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
             }`}
           >

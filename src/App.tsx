@@ -15,6 +15,7 @@ import { HomeHero } from './components/HomeHero';
 import { ProductDetailView } from './components/ProductDetailView';
 import { SellerDashboardView } from './components/SellerDashboardView';
 import { PRODUCTS } from './data/catalog';
+import { UI_TEXT } from './i18n/translations';
 import { catalogRepository } from './services/catalogRepository';
 import {
   AuthUser,
@@ -393,6 +394,34 @@ export default function App() {
       fetchedDetailProduct ||
       null
     : null;
+
+  useEffect(() => {
+    const t = UI_TEXT[language];
+    document.documentElement.lang = language;
+    if (view === 'product' && selectedProduct) {
+      document.title = `${selectedProduct.title} — VEYORA`;
+    } else if (view === 'catalog' && filters.query.trim()) {
+      document.title = `${filters.query.trim()} — ${t.navCatalog} | VEYORA`;
+    } else if (view === 'catalog') {
+      document.title = `${t.navCatalog} — VEYORA`;
+    } else if (view === 'favorites') {
+      document.title = `${t.navFavorites} — VEYORA`;
+    } else if (view === 'history') {
+      document.title = `${t.navHistory} — VEYORA`;
+    } else if (view === 'account') {
+      document.title = `${t.navAccount} — VEYORA`;
+    } else if (view === 'checkout') {
+      document.title = `${t.cartButton} — VEYORA`;
+    } else if (view === 'auth') {
+      document.title = `${t.signIn} — VEYORA`;
+    } else if (view === 'seller') {
+      document.title = `${t.navSeller} — VEYORA`;
+    } else if (view === 'admin') {
+      document.title = `${t.navAdmin} — VEYORA`;
+    } else {
+      document.title = t.tabTitleHome;
+    }
+  }, [view, selectedProduct, filters.query, language]);
 
   return (
     <div className="flex min-h-screen flex-col bg-white text-zinc-950">

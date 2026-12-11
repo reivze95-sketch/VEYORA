@@ -81,7 +81,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             />
           </button>
           {discountPercent !== null && (
-            <span className="absolute left-3 top-3 text-xs font-semibold text-zinc-900 bg-white/90 px-2 py-0.5 rounded-md tabular-nums">
+            <span className="absolute left-3 top-3 text-xs font-semibold text-white bg-violet-700 px-2 py-0.5 rounded-md tabular-nums">
               −{discountPercent}%
             </span>
           )}
@@ -95,7 +95,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             <span>{catLabel}</span>
           </div>
 
-          <h3 className="mt-1.5 line-clamp-2 text-base font-semibold leading-snug text-zinc-950 group-hover:underline decoration-zinc-400 underline-offset-4">
+          <h3 className="mt-1.5 line-clamp-2 text-base font-semibold leading-snug text-zinc-950 group-hover:underline decoration-violet-600 underline-offset-4">
             {product.title}
           </h3>
 
@@ -142,7 +142,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           className={`inline-flex h-10 items-center gap-1.5 rounded-lg px-3.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             justAdded
               ? 'bg-emerald-700 text-white'
-              : 'bg-zinc-950 text-white hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-500'
+              : 'bg-zinc-950 text-white hover:bg-violet-700 disabled:bg-zinc-200 disabled:text-zinc-500'
           }`}
         >
           {justAdded ? (

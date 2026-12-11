@@ -402,7 +402,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   onClick={() => setSelectedSlotKey(slot.key)}
                   className={`group overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-zinc-950 ring-1 ring-zinc-950'
+                      ? 'border-violet-700 ring-1 ring-violet-700'
                       : 'border-zinc-200 hover:border-zinc-400'
                   }`}
                 >
@@ -569,8 +569,8 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                       onClick={() => setSelectedSize(size)}
                       className={`min-w-[3.25rem] rounded-lg border px-3 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                         active
-                          ? 'border-zinc-950 bg-zinc-950 text-white'
-                          : 'border-zinc-200 bg-white text-zinc-800 hover:border-zinc-950'
+                          ? 'border-violet-700 bg-violet-700 text-white'
+                          : 'border-zinc-200 bg-white text-zinc-800 hover:border-violet-700'
                       }`}
                     >
                       {size}
@@ -615,7 +615,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                 className={`flex h-12 flex-1 items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-colors cursor-pointer ${
                   addedFeedback
                     ? 'bg-emerald-700 text-white'
-                    : 'bg-zinc-950 text-white hover:bg-zinc-800 disabled:bg-zinc-300'
+                    : 'bg-violet-700 text-white hover:bg-violet-800 disabled:bg-zinc-300'
                 }`}
               >
                 {addedFeedback ? (
@@ -729,7 +729,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               onClick={() => setActiveCommunityTab('reviews')}
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                 activeCommunityTab === 'reviews'
-                  ? 'bg-zinc-950 text-white'
+                  ? 'bg-violet-700 text-white'
                   : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
               }`}
             >
@@ -741,7 +741,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               onClick={() => setActiveCommunityTab('qa')}
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors cursor-pointer ${
                 activeCommunityTab === 'qa'
-                  ? 'bg-zinc-950 text-white'
+                  ? 'bg-violet-700 text-white'
                   : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
               }`}
             >

@@ -70,6 +70,7 @@ export const CATEGORY_LABELS_I18N: Record<LanguageCode, Record<CategoryId | 'all
 export const UI_TEXT: Record<
   LanguageCode,
   {
+    brandSlogan: string;
     navCatalog: string;
     navFavorites: string;
     navHistory: string;
@@ -104,9 +105,11 @@ export const UI_TEXT: Record<
     signIn: string;
     signOut: string;
     demoNote: string;
+    tabTitleHome: string;
   }
 > = {
   ru: {
+    brandSlogan: 'Всё, что нужно — в одном месте',
     navCatalog: 'Каталог',
     navFavorites: 'Избранное',
     navHistory: 'История',
@@ -114,12 +117,12 @@ export const UI_TEXT: Record<
     navSeller: 'Продавец',
     navAdmin: 'Админ',
     cartButton: 'Корзина',
-    searchPlaceholder: 'Найти товар на русском, English или Oʻzbek: компьютер, PC, телефон, ноутбук, кроссовки...',
+    searchPlaceholder: 'Найти товар в VEYORA: компьютер, PC, телефон, ноутбук, кроссовки...',
     searchButton: 'Найти',
-    heroTag: 'ANYSHOP · Демо-каталог и API-витрина',
-    heroTitle: 'Найдите любую вещь в один запрос',
+    heroTag: 'VEYORA · Международный маркетплейс',
+    heroTitle: 'Всё, что нужно — в одном месте',
     heroSubtitle:
-      'Компьютеры, системные блоки, ноутбуки, смартфоны, наушники, одежда и обувь. Умный поиск на русском, английском и узбекском языках с учётом опечаток и синонимов.',
+      'Компьютеры, системные блоки, ноутбуки, смартфоны, наушники, одежда и обувь в едином пространстве VEYORA. Умный поиск на русском, английском и узбекском языках с учётом опечаток и синонимов.',
     heroBrowse: 'Смотреть каталог',
     heroElectronics: 'Компьютеры',
     heroPopular: 'Быстрый поиск по популярным запросам:',
@@ -141,9 +144,11 @@ export const UI_TEXT: Record<
     qaTab: 'Вопросы и ответы',
     signIn: 'Войти',
     signOut: 'Выйти',
-    demoNote: 'Демо-каталог и локальная база данных. Для живых платежей требуется подключение эквайринга.',
+    demoNote: 'VEYORA · Демо-каталог и локальная база данных. Для живых платежей требуется подключение эквайринга.',
+    tabTitleHome: 'VEYORA — Всё, что нужно — в одном месте',
   },
   en: {
+    brandSlogan: 'Everything you need — in one place',
     navCatalog: 'Catalog',
     navFavorites: 'Favorites',
     navHistory: 'History',
@@ -151,12 +156,12 @@ export const UI_TEXT: Record<
     navSeller: 'Seller',
     navAdmin: 'Admin',
     cartButton: 'Cart',
-    searchPlaceholder: 'Search in English, Russian, or Uzbek: computer, PC, laptop, smartphone, headphones...',
+    searchPlaceholder: 'Search VEYORA in English, Russian, or Uzbek: computer, PC, laptop, smartphone...',
     searchButton: 'Search',
-    heroTag: 'ANYSHOP · Demo Catalog & API Storefront',
-    heroTitle: 'Find any product in a single search',
+    heroTag: 'VEYORA · International Marketplace',
+    heroTitle: 'Everything you need — in one place',
     heroSubtitle:
-      'Desktop computers, laptops, smartphones, headphones, watches, apparel, and footwear. Smart multilingual search with typo tolerance and synonyms.',
+      'Desktop computers, laptops, smartphones, headphones, watches, apparel, and footwear across VEYORA. Smart multilingual search with typo tolerance and synonyms.',
     heroBrowse: 'Browse Catalog',
     heroElectronics: 'Computers',
     heroPopular: 'Quick search shortcuts:',
@@ -178,9 +183,11 @@ export const UI_TEXT: Record<
     qaTab: 'Q&A',
     signIn: 'Sign in',
     signOut: 'Sign out',
-    demoNote: 'Demo catalog & persistent local DB. Connect payment & shipping providers for live checkout.',
+    demoNote: 'VEYORA · Demo catalog & persistent local DB. Connect payment & shipping providers for live checkout.',
+    tabTitleHome: 'VEYORA — Everything you need in one place',
   },
   uz: {
+    brandSlogan: 'Kerakli hamma narsa — bir joyda',
     navCatalog: 'Katalog',
     navFavorites: 'Saralangan',
     navHistory: 'Tarix',
@@ -188,12 +195,12 @@ export const UI_TEXT: Record<
     navSeller: 'Sotuvchi',
     navAdmin: 'Admin',
     cartButton: 'Savat',
-    searchPlaceholder: 'Oʻzbek, rus yoki ingliz tilida qidiring: kompyuter, noutbuk, telefon, quloqchin...',
+    searchPlaceholder: 'VEYORA boʻylab qidiring: kompyuter, noutbuk, telefon, quloqchin...',
     searchButton: 'Qidirish',
-    heroTag: 'ANYSHOP · Demo katalog va API vitrina',
-    heroTitle: 'Istalgan mahsulotni bir zumda toping',
+    heroTag: 'VEYORA · Xalqaro marketpleys',
+    heroTitle: 'Kerakli hamma narsa — bir joyda',
     heroSubtitle:
-      'Kompyuterlar, tizim bloklari, noutbuklar, smartfonlar, quloqchinlar, kiyim va poyabzallar. Rus, ingliz va oʻzbek tillarida aqlli qidiruv.',
+      'Kompyuterlar, tizim bloklari, noutbuklar, smartfonlar, quloqchinlar, kiyim va poyabzallar VEYORA platformasida. Rus, ingliz va oʻzbek tillarida aqlli qidiruv.',
     heroBrowse: 'Katalogni koʻrish',
     heroElectronics: 'Kompyuterlar',
     heroPopular: 'Ommabop qidiruv soʻrovlari:',
@@ -215,6 +222,7 @@ export const UI_TEXT: Record<
     qaTab: 'Savol-javoblar',
     signIn: 'Kirish',
     signOut: 'Chiqish',
-    demoNote: 'Demo katalog va lokal maʼlumotlar bazasi. Haqiqiy toʻlovlar uchun toʻlov tizimi ulanishi kerak.',
+    demoNote: 'VEYORA · Demo katalog va lokal maʼlumotlar bazasi. Haqiqiy toʻlovlar uchun toʻlov tizimi ulanishi kerak.',
+    tabTitleHome: 'VEYORA — Kerakli hamma narsa bir joyda',
   },
 };

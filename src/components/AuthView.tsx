@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Lock, ShieldCheck, Store, User } from 'lucide-react';
 import { catalogRepository } from '../services/catalogRepository';
 import { AuthUser } from '../types/shop';
+import { VeyoraLogo } from './VeyoraLogo';
 
 interface AuthViewProps {
   onSuccess: (user: AuthUser, token: string) => void;
@@ -80,12 +81,18 @@ export const AuthView: React.FC<AuthViewProps> = ({
   return (
     <div className="mx-auto max-w-md px-4 py-12">
       <div className="rounded-2xl border border-zinc-200 bg-white p-6 sm:p-8 shadow-sm">
+        <div className="mb-5 flex items-center justify-between">
+          <VeyoraLogo size="md" />
+          <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-700">
+            VEYORA ID
+          </span>
+        </div>
         <h1 className="text-2xl font-bold tracking-tight text-zinc-950">
           {mode === 'login'
-            ? 'Вход в ANYSHOP'
+            ? 'Вход в VEYORA'
             : mode === 'register'
-            ? 'Регистрация аккаунта'
-            : 'Панель администратора'}
+            ? 'Регистрация в VEYORA'
+            : 'Панель администратора VEYORA'}
         </h1>
         <p className="mt-1.5 text-sm text-zinc-500">
           Покупатели, продавцы и администраторы с защищённой серверной проверкой.
@@ -150,7 +157,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     onClick={() => setRole('buyer')}
                     className={`flex items-center justify-center gap-2 rounded-lg border py-2.5 text-xs font-semibold cursor-pointer ${
                       role === 'buyer'
-                        ? 'border-zinc-950 bg-zinc-950 text-white'
+                        ? 'border-violet-700 bg-violet-700 text-white'
                         : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'
                     }`}
                   >
@@ -162,7 +169,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
                     onClick={() => setRole('seller')}
                     className={`flex items-center justify-center gap-2 rounded-lg border py-2.5 text-xs font-semibold cursor-pointer ${
                       role === 'seller'
-                        ? 'border-zinc-950 bg-zinc-950 text-white'
+                        ? 'border-violet-700 bg-violet-700 text-white'
                         : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'
                     }`}
                   >
@@ -225,8 +232,8 @@ export const AuthView: React.FC<AuthViewProps> = ({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Администратор ANYSHOP"
-                className="mt-1 h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm focus:border-zinc-950 focus:outline-none"
+                placeholder="Администратор VEYORA"
+                className="mt-1 h-11 w-full rounded-lg border border-zinc-300 px-3 text-sm focus:border-violet-700 focus:outline-none"
               />
             </div>
           )}
@@ -273,7 +280,7 @@ export const AuthView: React.FC<AuthViewProps> = ({
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-zinc-950 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400 cursor-pointer"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-violet-700 text-sm font-semibold text-white transition-colors hover:bg-violet-800 disabled:bg-zinc-400 cursor-pointer"
           >
             <Lock className="h-4 w-4" />
             <span>

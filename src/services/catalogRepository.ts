@@ -250,7 +250,7 @@ export class HybridCatalogRepository {
       return {
         ...order,
         id: `ord-${Date.now()}`,
-        orderNumber: `ANY-${Math.floor(100000 + Math.random() * 900000)}`,
+        orderNumber: `VEY-${Math.floor(100000 + Math.random() * 900000)}`,
         createdAt: new Date().toISOString(),
         status: 'Тестовый заказ оформлен (демо)',
         isDemoOrder: true,

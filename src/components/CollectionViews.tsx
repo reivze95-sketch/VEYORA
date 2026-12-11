@@ -84,7 +84,7 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
           <button
             type="button"
             onClick={onBackToCatalog}
-            className="mt-6 h-10 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+            className="mt-6 h-10 rounded-lg bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
           >
             {t.heroBrowse}
           </button>
@@ -164,7 +164,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
           <button
             type="button"
             onClick={onBackToCatalog}
-            className="h-10 rounded-lg bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+            className="h-10 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
           >
             {t.navCatalog}
           </button>
@@ -294,7 +294,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-zinc-950 px-4 text-xs font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-violet-700 px-4 text-xs font-semibold text-white hover:bg-violet-800 cursor-pointer"
             >
               <LogIn className="h-3.5 w-3.5" />
               <span>Войти / Регистрация</span>
@@ -315,7 +315,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
         {/* Profile Form */}
         <section className="rounded-2xl border border-zinc-200 bg-white p-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-zinc-950 text-white">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-violet-700 text-white">
               <User className="h-5 w-5" />
             </div>
             <div>
@@ -389,7 +389,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
             <button
               type="submit"
               className={`inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-semibold text-white transition-colors cursor-pointer ${
-                saved ? 'bg-emerald-700' : 'bg-zinc-950 hover:bg-zinc-800'
+                saved ? 'bg-emerald-700' : 'bg-violet-700 hover:bg-violet-800'
               }`}
             >
               {saved ? (
@@ -423,7 +423,7 @@ export const AccountView: React.FC<AccountViewProps> = ({
               <button
                 type="button"
                 onClick={onBackToCatalog}
-                className="mt-5 h-10 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+                className="mt-5 h-10 rounded-lg bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
               >
                 Перейти в каталог
               </button>

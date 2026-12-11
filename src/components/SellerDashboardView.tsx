@@ -96,9 +96,12 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
   if (user.role !== 'seller' && user.role !== 'admin') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 text-center">
-        <Store className="mx-auto h-12 w-12 text-zinc-300" />
-        <h1 className="mt-4 text-2xl font-bold text-zinc-950">
-          Кабинет продавца
+        <Store className="mx-auto h-12 w-12 text-violet-700/60" />
+        <div className="mt-3 text-xs font-semibold uppercase tracking-wider text-violet-700">
+          VEYORA Seller Center
+        </div>
+        <h1 className="mt-1 text-2xl font-bold text-zinc-950">
+          Кабинет продавца VEYORA
         </h1>
         <p className="mt-2 text-sm text-zinc-600">
           Для добавления товаров и загрузки фотографий войдите под аккаунтом продавца.
@@ -106,7 +109,7 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
         <button
           type="button"
           onClick={onRequestAuth}
-          className="mt-6 h-11 rounded-lg bg-zinc-950 px-6 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+          className="mt-6 h-11 rounded-lg bg-violet-700 px-6 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
         >
           Войти или зарегистрироваться как продавец
         </button>
@@ -292,7 +295,7 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
           keywords,
           images,
         });
-        setStatusMsg('Товар опубликован в каталоге ANYSHOP и доступен в поиске.');
+        setStatusMsg('Товар опубликован в каталоге VEYORA и доступен в поиске.');
       }
       resetForm();
       await loadProducts();
@@ -318,7 +321,10 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-200 pb-5">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+          <div className="text-xs font-semibold uppercase tracking-wider text-violet-700">
+            VEYORA Seller Center
+          </div>
+          <h1 className="mt-0.5 text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
             Кабинет продавца · {user.shopName || user.name}
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
@@ -516,7 +522,7 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
                   <div
                     key={img.id}
                     className={`overflow-hidden rounded-xl border bg-white ${
-                      img.isPrimary ? 'border-zinc-950 ring-1 ring-zinc-950' : 'border-zinc-200'
+                      img.isPrimary ? 'border-violet-700 ring-1 ring-violet-700' : 'border-zinc-200'
                     }`}
                   >
                     <div className="relative aspect-[4/3] bg-[#F5F5F7]">
@@ -526,7 +532,7 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
                         className="h-full w-full object-contain p-1.5"
                       />
                       {img.isPrimary && (
-                        <span className="absolute left-1.5 top-1.5 rounded bg-zinc-950 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                        <span className="absolute left-1.5 top-1.5 rounded bg-violet-700 px-1.5 py-0.5 text-[10px] font-semibold text-white">
                           Главная
                         </span>
                       )}
@@ -542,7 +548,7 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
                           title="Сделать главной"
                           className={`inline-flex items-center gap-1 rounded px-1.5 py-1 text-[10px] font-semibold cursor-pointer ${
                             img.isPrimary
-                              ? 'bg-zinc-950 text-white'
+                              ? 'bg-violet-700 text-white'
                               : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
                           }`}
                         >
@@ -599,7 +605,7 @@ export const SellerDashboardView: React.FC<SellerDashboardViewProps> = ({
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-zinc-950 text-sm font-semibold text-white hover:bg-zinc-800 disabled:bg-zinc-400 cursor-pointer"
+            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-violet-700 text-sm font-semibold text-white hover:bg-violet-800 disabled:bg-zinc-400 cursor-pointer"
           >
             <Plus className="h-4 w-4" />
             <span>

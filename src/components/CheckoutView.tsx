@@ -80,8 +80,11 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
     (sum, row) => sum + row.product.price * row.item.quantity,
     0
   );
+  const cleanedPromo = promoCode.trim().toUpperCase();
   const discount =
-    promoCode.toUpperCase() === 'ANY10' ? Math.round(subtotal * 0.1) : 0;
+    cleanedPromo === 'VEYORA10' || cleanedPromo === 'ANY10'
+      ? Math.round(subtotal * 0.1)
+      : 0;
   const afterDiscount = Math.max(0, subtotal - discount);
 
   const deliveryFee =
@@ -230,7 +233,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
             <button
               type="button"
               onClick={onOpenAccount}
-              className="h-11 rounded-lg bg-zinc-950 px-5 text-sm font-semibold text-white hover:bg-zinc-800 cursor-pointer"
+              className="h-11 rounded-lg bg-violet-700 px-5 text-sm font-semibold text-white hover:bg-violet-800 cursor-pointer"
             >
               Перейти в личный кабинет
             </button>
@@ -373,7 +376,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                   onClick={() => setDeliveryMethod(opt.id)}
                   className={`rounded-xl border p-3.5 text-left transition-colors cursor-pointer ${
                     deliveryMethod === opt.id
-                      ? 'border-zinc-950 bg-zinc-50'
+                      ? 'border-violet-700 bg-violet-50/60 ring-1 ring-violet-700'
                       : 'border-zinc-200 hover:border-zinc-400'
                   }`}
                 >
@@ -441,7 +444,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
                   onClick={() => setPaymentMethod(pay.id)}
                   className={`rounded-xl border p-3.5 text-left text-sm font-medium transition-colors cursor-pointer ${
                     paymentMethod === pay.id
-                      ? 'border-zinc-950 bg-zinc-50 text-zinc-950'
+                      ? 'border-violet-700 bg-violet-50/60 text-zinc-950 ring-1 ring-violet-700'
                       : 'border-zinc-200 text-zinc-700 hover:border-zinc-400'
                   }`}
                 >
@@ -529,7 +532,7 @@ export const CheckoutView: React.FC<CheckoutViewProps> = ({
           <button
             type="submit"
             disabled={submitting}
-            className="mt-5 h-12 w-full rounded-lg bg-zinc-950 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 disabled:bg-zinc-400 cursor-pointer"
+            className="mt-5 h-12 w-full rounded-lg bg-violet-700 text-sm font-semibold text-white transition-colors hover:bg-violet-800 disabled:bg-zinc-400 cursor-pointer"
           >
             {submitting ? 'Оформление...' : 'Подтвердить тестовый заказ'}
           </button>
